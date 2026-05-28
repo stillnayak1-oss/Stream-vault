@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamVault — The ultimate entertainment intelligence dashboard. Explore IMDB-rated TV series from HBO, Paramount+, Netflix, Disney+, Apple TV+ and more. Compare ratings, awards, and public sentiment across studios and regions.">
+  <meta name="keywords" content="IMDB ratings, TV series, HBO, Paramount, Netflix, Disney Plus, Apple TV, streaming, awards, Emmy, Golden Globe, entertainment dashboard">
+  <title>StreamVault — Entertainment Intelligence Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="preload">
+
+  <!-- Animated Background -->
+  <div class="bg-mesh">
+    <div class="bg-blob-3"></div>
+  </div>
+  <div class="bg-grain"></div>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- ═══ Navigation ═══ -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">🎬</div>
+          <span class="nav-logo-text">StreamVault</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#series" class="active">TV Series</a></li>
+          <li><a href="#franchises">Franchises</a></li>
+          <li><a href="#regions">Regions</a></li>
+          <li><a href="#sentiment">Sentiment</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#analytics">Analytics</a></li>
+        </ul>
+
+        <div class="nav-stats">
+          <div class="nav-stat">
+            <div class="nav-stat-value">34+</div>
+            <div class="nav-stat-label">Titles</div>
+          </div>
+          <div class="nav-stat">
+            <div class="nav-stat-value">10</div>
+            <div class="nav-stat-label">Studios</div>
+          </div>
+          <div class="nav-stat">
+            <div class="nav-stat-value">6</div>
+            <div class="nav-stat-label">Regions</div>
+          </div>
+        </div>
+
+        <!-- Hamburger Button for Mobile -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══ Hero Section ═══ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Live Data · IMDB Ratings · Awards · Public Feedback
+          </div>
+          <h1 class="hero-title">
+            The Ultimate<br>
+            <span class="gradient-text">Entertainment Intelligence</span><br>
+            Dashboard
+          </h1>
+          <p class="hero-subtitle">
+            Explore and compare TV series &amp; movie franchises from HBO, Paramount+, Netflix, Disney+, Apple TV+, and more — categorized by IMDB ratings, award recognition, public sentiment, and regional popularity.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <div class="hero-stat-number violet" data-count-to="34" data-count-suffix="+">0</div>
+              <div class="hero-stat-desc">Series Tracked</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-number blue" data-count-to="180" data-count-suffix="+">0</div>
+              <div class="hero-stat-desc">Awards Won</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-number emerald" data-count-to="8" data-count-suffix="">0</div>
+              <div class="hero-stat-desc">Film Franchises</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-number amber" data-count-to="6" data-count-suffix="">0</div>
+              <div class="hero-stat-desc">Global Regions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Global Search ═══ -->
+    <section class="section" id="global-search" style="padding-top: 0; padding-bottom: 2rem; position: relative; z-index: 10;">
+      <div class="container">
+        <div class="global-search-container">
+          <div class="global-search-bar">
+            <span class="global-search-icon">🔍</span>
+            <input type="text" id="globalSearchInput" placeholder="Search movies, series, franchises..." autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions">
+            <button class="clear-search-btn" id="clearSearchBtn" type="button" aria-label="Clear search" hidden>&times;</button>
+            <button class="filter-toggle-btn" id="filterToggleBtn" type="button">
+              <span class="filter-icon">⚙️</span> Filters
+            </button>
+          </div>
+          <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
+          <div class="global-search-summary" id="globalSearchSummary" aria-live="polite" hidden></div>
+          <div class="global-search-filters" id="globalSearchFilters">
+            <!-- Type -->
+            <div class="search-filter-group">
+              <label>Type</label>
+              <select id="searchFilterType" style="display:none;">
+                <option value="all">All</option>
+                <option value="movie">Movies &amp; Franchises</option>
+                <option value="series">TV Series</option>
+                <option value="franchise">Movie Franchise</option>
+                <option value="limited-series">Limited Series</option>
+                <option value="animated-series">Animated Series</option>
+                <option value="documentary">Documentary</option>
+              </select>
+              <div class="custom-dropdown" data-target="searchFilterType">
+                <div class="custom-dropdown-selected">
+                  <span class="custom-dropdown-text">All</span>
+                  <span class="custom-dropdown-arrow">▾</span>
+                </div>
+                <ul class="custom-dropdown-menu">
+                  <li data-value="all" class="active">All titles</li>
+                  <li data-value="movie">Movies &amp; Franchises</li>
+                  <li data-value="series">TV Series</li>
+                  <li data-value="franchise">Movie Franchise</li>
+                  <li data-value="limited-series">Limited Series</li>
+                  <li data-value="animated-series">Animated Series</li>
+                  <li data-value="documentary">Documentary</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Genre -->
+            <div class="search-filter-group">
+              <label>Genre</label>
+              <select id="searchFilterGenre" style="display:none;">
+                <option value="all">All Genres</option>
+                <option value="action">Action</option>
+                <option value="drama">Drama</option>
+                <option value="comedy">Comedy</option>
+                <option value="sci-fi">Sci-Fi</option>
+                <option value="crime">Crime</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="history">History</option>
+                <option value="mystery">Mystery</option>
+                <option value="thriller">Thriller</option>
+                <option value="horror">Horror</option>
+                <option value="animation">Animation</option>
+                <option value="romance">Romance</option>
+                <option value="adventure">Adventure</option>
+                <option value="biography">Biography</option>
+                <option value="documentary">Documentary</option>
+                <option value="family">Family</option>
+                <option value="sport">Sport</option>
+                <option value="superhero">Superhero</option>
+                <option value="war">War</option>
+                <option value="western">Western</option>
+              </select>
+              <div class="custom-dropdown" data-target="searchFilterGenre">
+                <div class="custom-dropdown-selected">
+                  <span class="custom-dropdown-text">All Genres</span>
+                  <span class="custom-dropdown-arrow">▾</span>
+                </div>
+                <ul class="custom-dropdown-menu">
+                  <li data-value="all" class="active">🎭 All Genres</li>
+                  <li data-value="action">💥 Action</li>
+                  <li data-value="drama">🎭 Drama</li>
+                  <li data-value="comedy">😂 Comedy</li>
+                  <li data-value="sci-fi">🚀 Sci-Fi</li>
+                  <li data-value="crime">🔫 Crime</li>
+                  <li data-value="fantasy">🐉 Fantasy</li>
+                  <li data-value="history">📜 History</li>
+                  <li data-value="mystery">🔍 Mystery</li>
+                  <li data-value="thriller">🔪 Thriller</li>
+                  <li data-value="horror">👻 Horror</li>
+                  <li data-value="animation">🎨 Animation</li>
+                  <li data-value="romance">💕 Romance</li>
+                  <li data-value="adventure">🌍 Adventure</li>
+                  <li data-value="biography">Biography</li>
+                  <li data-value="documentary">Documentary</li>
+                  <li data-value="family">Family</li>
+                  <li data-value="sport">Sport</li>
+                  <li data-value="superhero">Superhero</li>
+                  <li data-value="war">⚔️ War</li>
+                  <li data-value="western">Western</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Rating -->
+            <div class="search-filter-group">
+              <label>Rating</label>
+              <select id="searchFilterRating" style="display:none;">
+                <option value="5">Any rating (5.0+)</option>
+                <option value="6">Good rating (6.0+)</option>
+                <option value="7">Very good rating (7.0+)</option>
+                <option value="7.5">Great rating (7.5+)</option>
+                <option value="8">Excellent rating (8.0+)</option>
+                <option value="8.5">Outstanding rating (8.5+)</option>
+                <option value="9">Masterpiece rating (9.0+)</option>
+              </select>
+              <div class="custom-dropdown" data-target="searchFilterRating">
+                <div class="custom-dropdown-selected">
+                  <span class="custom-dropdown-text">Any rating (5.0+)</span>
+                  <span class="custom-dropdown-arrow">▾</span>
+                </div>
+                <ul class="custom-dropdown-menu">
+                  <li data-value="5" class="active">Any rating (5.0+)</li>
+                  <li data-value="6">Good rating (6.0+)</li>
+                  <li data-value="7">Very good rating (7.0+)</li>
+                  <li data-value="7.5">Great rating (7.5+)</li>
+                  <li data-value="8">Excellent rating (8.0+)</li>
+                  <li data-value="8.5">Outstanding rating (8.5+)</li>
+                  <li data-value="9">Masterpiece rating (9.0+)</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Awards -->
+            <div class="search-filter-group">
+              <label>Awards</label>
+              <select id="searchFilterAwards" style="display:none;">
+                <option value="all">Any</option>
+                <option value="award-winning">Award Winning</option>
+                <option value="no-awards">No Major Awards</option>
+                <option value="emmy">Emmy</option>
+                <option value="golden-globe">Golden Globe</option>
+                <option value="bafta">BAFTA</option>
+                <option value="sag">SAG</option>
+                <option value="oscar">Oscar</option>
+                <option value="peabody">Peabody</option>
+                <option value="critics-choice">Critics' Choice</option>
+                <option value="dga">DGA</option>
+                <option value="wga">WGA</option>
+              </select>
+              <div class="custom-dropdown" data-target="searchFilterAwards">
+                <div class="custom-dropdown-selected">
+                  <span class="custom-dropdown-text">Any</span>
+                  <span class="custom-dropdown-arrow">▾</span>
+                </div>
+                <ul class="custom-dropdown-menu">
+                  <li data-value="all" class="active">Any awards</li>
+                  <li data-value="award-winning">Award winning</li>
+                  <li data-value="no-awards">No major awards</li>
+                  <li data-value="emmy">Emmy</li>
+                  <li data-value="golden-globe">Golden Globe</li>
+                  <li data-value="bafta">BAFTA</li>
+                  <li data-value="sag">SAG</li>
+                  <li data-value="oscar">Oscar</li>
+                  <li data-value="peabody">Peabody</li>
+                  <li data-value="critics-choice">Critics' Choice</li>
+                  <li data-value="dga">DGA</li>
+                  <li data-value="wga">WGA</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Studio Overview ═══ -->
+    <section class="section" id="studios">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Studio <span class="highlight">Overview</span></h2>
+            <p class="section-subtitle">Average IMDB ratings across major streaming platforms</p>
+          </div>
+        </div>
+        <div class="studio-overview-grid" id="studioOverview"></div>
+      </div>
+    </section>
+
+    <!-- ═══ TV Series Section ═══ -->
+    <section class="section" id="series">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">TV Series <span class="highlight">Rankings</span></h2>
+            <p class="section-subtitle">Comprehensive catalogue with IMDB ratings, awards, and audience metrics</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--gap-md);flex-wrap:wrap;">
+            <span id="resultCount" style="font-size:0.8rem;color:var(--text-tertiary);"></span>
+            <button class="export-btn" id="exportCsvBtn" type="button">⬇ Export CSV</button>
+            <button class="surprise-btn" id="surpriseBtn" type="button">🎲 Surprise Me</button>
+            <select class="sort-select" id="sortSelect">
+              <option value="rating">Sort: IMDB Rating</option>
+              <option value="votes">Sort: Most Voted</option>
+              <option value="awards">Sort: Most Awards</option>
+              <option value="sentiment">Sort: Best Sentiment</option>
+              <option value="name">Sort: Name A–Z</option>
+              <option value="year">Sort: Newest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar" id="filterBar">
+          <!-- Studio Filters -->
+          <div class="filter-group">
+            <span class="filter-group-label">Studio</span>
+            <button class="filter-btn active" data-studio-filter="all">All Studios</button>
+            <button class="filter-btn" data-studio-filter="hbo">
+              <span class="studio-dot" style="background:#9b59b6;"></span>HBO
+            </button>
+            <button class="filter-btn" data-studio-filter="paramount">
+              <span class="studio-dot" style="background:#3498db;"></span>Paramount+
+            </button>
+            <button class="filter-btn" data-studio-filter="netflix">
+              <span class="studio-dot" style="background:#e50914;"></span>Netflix
+            </button>
+            <button class="filter-btn" data-studio-filter="disney">
+              <span class="studio-dot" style="background:#1a73e8;"></span>Disney+
+            </button>
+            <button class="filter-btn" data-studio-filter="apple">
+              <span class="studio-dot" style="background:#a3aaae;"></span>Apple TV+
+            </button>
+            <button class="filter-btn" data-studio-filter="amazon">
+              <span class="studio-dot" style="background:#00a8e1;"></span>Prime Video
+            </button>
+            <button class="filter-btn" data-studio-filter="fx">
+              <span class="studio-dot" style="background:#f97316;"></span>FX
+            </button>
+            <button class="filter-btn" data-studio-filter="showtime">
+              <span class="studio-dot" style="background:#e74c3c;"></span>Showtime
+            </button>
+          </div>
+
+          <div class="filter-divider"></div>
+
+          <!-- Region Filters -->
+          <div class="filter-group">
+            <span class="filter-group-label">Region</span>
+            <button class="filter-btn active" data-region-filter="all">All</button>
+            <button class="filter-btn" data-region-filter="global">🌍 Global</button>
+            <button class="filter-btn" data-region-filter="north america">🇺🇸 N. America</button>
+            <button class="filter-btn" data-region-filter="europe">🇪🇺 Europe</button>
+            <button class="filter-btn" data-region-filter="asia">🌏 Asia</button>
+          </div>
+
+          <!-- Search removed from here and moved to Global Search -->
+        </div>
+
+        <!-- Series Grid -->
+        <div class="series-grid" id="seriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Movie Franchises Section ═══ -->
+    <section class="section" id="franchises">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Movie <span class="highlight">Franchises</span></h2>
+            <p class="section-subtitle">Iconic film series ranked by average IMDB rating, Oscar wins, and box office performance</p>
+          </div>
+        </div>
+        <div class="franchise-grid" id="franchiseGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Regional Insights ═══ -->
+    <section class="section" id="regions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Regional <span class="highlight">Insights</span></h2>
+            <p class="section-subtitle">How viewing preferences differ across the globe — top-rated shows by region</p>
+          </div>
+        </div>
+        <div class="region-grid" id="regionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Public Sentiment ═══ -->
+    <section class="section" id="sentiment">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Public <span class="highlight">Sentiment</span></h2>
+            <p class="section-subtitle">Audience reception analysis — positive, mixed, and negative feedback breakdown</p>
+          </div>
+        </div>
+        <div class="sentiment-grid" id="sentimentGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Awards Leaderboard ═══ -->
+    <section class="section" id="awards">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Awards <span class="highlight">Leaderboard</span></h2>
+            <p class="section-subtitle">Emmy, Golden Globe, BAFTA, Peabody, and SAG award-winning series</p>
+          </div>
+        </div>
+        <div class="awards-table-wrapper">
+          <table class="awards-table">
+            <thead>
+              <tr>
+                <th style="width:50px;">#</th>
+                <th>Title</th>
+                <th>Studio</th>
+                <th>IMDB</th>
+                <th>Awards</th>
+                <th>Details</th>
+                <th>Votes</th>
+              </tr>
+            </thead>
+            <tbody id="awardsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Analytics Section ═══ -->
+    <section class="section" id="analytics">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Studio <span class="highlight">Analytics</span></h2>
+            <p class="section-subtitle">Visual breakdown of studio performance, rating distribution, and genre landscape</p>
+          </div>
+        </div>
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-card-title">Studio Comparison</div>
+            <div class="canvas-container" style="position: relative; height: 320px; width: 100%;">
+              <canvas id="radarChart"></canvas>
+            </div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-card-title">Rating Distribution</div>
+            <div class="canvas-container" style="position: relative; height: 320px; width: 100%;">
+              <canvas id="histogramChart"></canvas>
+            </div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-card-title">Genre Breakdown</div>
+            <div class="canvas-container" style="position: relative; height: 320px; width: 100%;">
+              <canvas id="genreChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-text">
+          StreamVault © 2026 — Entertainment Intelligence Dashboard · Data sourced from IMDB · Built for analysis &amp; comparison
+        </div>
+        <div class="footer-links">
+          <a href="#series">TV Series</a>
+          <a href="#franchises">Franchises</a>
+          <a href="#regions">Regions</a>
+          <a href="#sentiment">Sentiment</a>
+          <a href="#awards">Awards</a>
+          <a href="#analytics">Analytics</a>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /app-container -->
+
+  <!-- ✨ AI Recommender widget ✨ -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="Open AI Recommender">✨</button>
+  <div class="ai-chat-panel" id="aiChatPanel" hidden>
+    <div class="ai-chat-header">
+      <div>
+        <div class="ai-chat-title">✨ AI Recommender</div>
+        <div class="ai-chat-subtitle">Powered by Claude</div>
+      </div>
+      <button class="ai-chat-close" id="aiChatClose" type="button" aria-label="Close recommender panel">&times;</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="ai-message ai">
+        Hi! Tell me what you're in the mood for — genre, mood, length, similar shows you love — and I'll find the perfect match from StreamVault's catalogue.
+      </div>
+    </div>
+    <div class="ai-chat-input-row">
+      <input type="text" id="aiChatInput" placeholder="Ask Claude for a recommendation..." autocomplete="off">
+      <button id="aiChatSend" type="button" aria-label="Send message">➔</button>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Help Overlay -->
+  <div class="shortcuts-overlay" id="shortcutsOverlay" hidden>
+    <div class="shortcuts-panel">
+      <div class="shortcuts-header">
+        <span class="shortcuts-title">Keyboard Shortcuts</span>
+        <button class="ai-chat-close" id="shortcutsClose" type="button" aria-label="Close shortcuts overlay">&times;</button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-row">
+          <kbd>/</kbd>
+          <span>Focus search</span>
+        </div>
+        <div class="shortcut-row">
+          <kbd>Ctrl K</kbd>
+          <span>Focus search (alt)</span>
+        </div>
+        <div class="shortcut-row">
+          <kbd>Esc</kbd>
+          <span>Clear search / close panels</span>
+        </div>
+        <div class="shortcut-row">
+          <kbd>↑</kbd> <kbd>↓</kbd>
+          <span>Navigate suggestions</span>
+        </div>
+        <div class="shortcut-row">
+          <kbd>Enter</kbd>
+          <span>Select suggestion / search</span>
+        </div>
+        <div class="shortcut-row">
+          <kbd>?</kbd>
+          <span>Show this help</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Series Detail Modal Backdrop -->
+  <div class="modal-backdrop" id="seriesModalBackdrop" hidden>
+    <div class="modal-card" id="seriesModalCard">
+      <button class="modal-close-btn" id="seriesModalClose" type="button" aria-label="Close details modal">&times;</button>
+      <div class="modal-content" id="seriesModalContent">
+        <!-- Dynamically injected content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
