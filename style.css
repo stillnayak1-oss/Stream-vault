@@ -2748,6 +2748,77 @@ body {
 }
 
 /* ── Movie Franchise List & Cards inside details modal ── */
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  /* Adjust hero padding and stats layout */
+  .hero {
+    padding: 100px 0 40px;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Grid adjustments for tablets */
+  .series-grid,
+  .franchise-grid,
+  .region-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  /* Navbar links become vertical */
+  .nav-links {
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+  .nav-links a {
+    padding: var(--gap-xs) var(--gap-sm);
+  }
+  .navbar.scrolled {
+    padding: var(--gap-sm) 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+  .hamburger-btn {
+    display: block;
+  }
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(6, 8, 15, 0.85);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: var(--gap-sm);
+  }
+  .container {
+    padding: 0 var(--gap-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--gap-sm);
+  }
+  .hero {
+    padding: 80px 0 20px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .series-grid,
+  .franchise-grid,
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-movie-list {
   display: flex;
   flex-direction: column;
