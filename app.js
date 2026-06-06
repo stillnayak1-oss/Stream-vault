@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  // Load the episodes database dynamically to keep app.js lightweight
+  const script = document.createElement('script');
+  script.src = 'episodes_data.js';
+  document.head.appendChild(script);
+
   // ── State ──
   let currentStudioFilter = 'all';
   let currentSortBy = 'rating';
@@ -798,12 +803,6 @@
       const avgRating = (stats.totalRating / stats.count).toFixed(1);
       const isActive = currentStudioFilter === key;
 
-      const logoHTML = studio.logoUrl
-        ? `<img class="studio-logo" src="${studio.logoUrl}" alt="${studio.name} logo" loading="lazy" />`
-        : `<div class="studio-logo-fallback">${studio.emoji}</div>`;
-
-
-
       html += `
         <button
           class="studio-stat-card"
@@ -813,10 +812,6 @@
           style="--studio-color: ${studio.color}"
         >
           <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${studio.color};border-radius:16px 16px 0 0;"></div>
-
-          <div class="studio-logo-wrap">
-            ${logoHTML}
-          </div>
 
           <div class="studio-emoji">${studio.emoji}</div>
           <div class="studio-name">${studio.name}</div>
@@ -2090,8 +2085,9 @@ Recommend relevant titles matching user queries. Keep answers conversational, fu
   // Procedural generator for standard shows
   function getEpisodesForShow(series, seasonNum) {
     const showId = series.id;
-    if (CURATED_EPISODES[showId] && CURATED_EPISODES[showId][seasonNum]) {
-      return CURATED_EPISODES[showId][seasonNum];
+    const db = window.CURATED_EPISODES || CURATED_EPISODES;
+    if (db[showId] && db[showId][seasonNum]) {
+      return db[showId][seasonNum];
     }
 
     const genres = series.genre.split(',').map(g => g.trim().toLowerCase());
