@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  // Load the episodes database dynamically to keep app.js lightweight
+  const script = document.createElement('script');
+  script.src = 'episodes_data.js';
+  document.head.appendChild(script);
+
   // ── State ──
   let currentStudioFilter = 'all';
   let currentSortBy = 'rating';
@@ -224,9 +229,10 @@
       }
     });
 
-    // Smooth scroll for nav links
+    // Smooth scroll for nav links (defers to motion-ui smooth scroll engine when active)
     document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
       link.addEventListener('click', (e) => {
+        if (typeof window.svSmoothScrollTo === 'function') return;
         e.preventDefault();
         const target = document.querySelector(link.getAttribute('href'));
         if (target) {
@@ -242,8 +248,8 @@
     window.addEventListener('scroll', () => {
       let current = '';
       
-      if (window.scrollY < 100) {
-        current = 'series';
+      if (window.scrollY < Math.max(300, window.innerHeight * 0.55)) {
+        current = 'home';
       } else {
         sections.forEach(section => {
           const id = section.getAttribute('id');
@@ -798,12 +804,6 @@
       const avgRating = (stats.totalRating / stats.count).toFixed(1);
       const isActive = currentStudioFilter === key;
 
-      const logoHTML = studio.logoUrl
-        ? `<img class="studio-logo" src="${studio.logoUrl}" alt="${studio.name} logo" loading="lazy" />`
-        : `<div class="studio-logo-fallback">${studio.emoji}</div>`;
-
-
-
       html += `
         <button
           class="studio-stat-card"
@@ -812,13 +812,13 @@
           aria-pressed="${isActive ? 'true' : 'false'}"
           style="--studio-color: ${studio.color}"
         >
-          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${studio.color};border-radius:16px 16px 0 0;"></div>
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${studio.color};"></div>
 
           <div class="studio-logo-wrap">
-            ${logoHTML}
+            ${studio.logoUrl
+              ? `<img src="${studio.logoUrl}" alt="${studio.name} logo" class="studio-logo-img studio-logo-${key}" loading="lazy" decoding="async" />`
+              : `<span class="studio-emoji">${studio.emoji}</span>`}
           </div>
-
-          <div class="studio-emoji">${studio.emoji}</div>
           <div class="studio-name">${studio.name}</div>
           <div class="studio-count">${stats.count} title${stats.count > 1 ? 's' : ''} tracked</div>
           <div class="studio-avg-rating">★ ${avgRating}</div>
@@ -843,33 +843,24 @@
         renderSentimentCards();
         renderAwardsTable();
 
-        // Scroll to results
+        // Scroll to results smoothly via Lenis when available
         const target = document.getElementById('series');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target && typeof window.lenis !== 'undefined' && window.lenis) {
+          window.lenis.scrollTo(target, { offset: -72, duration: 0.8 });
+        } else if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
   }
 
   // ── Render: Series Cards ──
 
-  function renderSeriesCards() {
+  function renderOriginalSeriesGrid(filtered) {
     if (!seriesGrid) return;
-    const filtered = getFilteredSeries();
-
-    if (resultCount) {
-      resultCount.textContent = `${filtered.length} title${filtered.length !== 1 ? 's' : ''} found`;
+    if (window.StreamVaultFlexCarousel && typeof window.StreamVaultFlexCarousel.unmount === 'function') {
+      window.StreamVaultFlexCarousel.unmount();
     }
-
-    if (filtered.length === 0) {
-      seriesGrid.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <div class="empty-state-icon">🎬</div>
-          <div class="empty-state-text">No series match your filters</div>
-        </div>
-      `;
-      return;
-    }
-
     let html = '';
     filtered.forEach((series, i) => {
       const studio = STUDIOS[series.studio];
@@ -881,7 +872,9 @@
         <div class="series-card" data-id="${series.id}" style="animation-delay: ${i * 0.05}s; cursor: pointer;">
           <div class="series-card-poster">
             ${posterHTML}
-            <div class="card-studio-badge" style="background: ${studio.color};">${studio.name}</div>
+            <div class="card-studio-badge card-studio-badge-logo" style="border-color: ${studio.color};">
+              ${studio.logoUrl ? `<img src="${studio.logoUrl}" alt="${studio.name}" class="badge-studio-logo" />` : studio.name}
+            </div>
             <div class="card-rating-badge">
               <span class="star">⭐</span> ${series.rating}
             </div>
@@ -917,6 +910,45 @@
       `;
     });
     seriesGrid.innerHTML = html;
+  }
+
+  function renderSeriesCards() {
+    if (!seriesGrid) return;
+    const filtered = getFilteredSeries();
+
+    if (resultCount) {
+      resultCount.textContent = `${filtered.length} title${filtered.length !== 1 ? 's' : ''} found`;
+    }
+
+    if (filtered.length === 0) {
+      if (window.StreamVaultFlexCarousel && typeof window.StreamVaultFlexCarousel.unmount === 'function') {
+        window.StreamVaultFlexCarousel.unmount();
+      }
+      seriesGrid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon">🎬</div>
+          <div class="empty-state-text">No series match your filters</div>
+        </div>
+      `;
+      return;
+    }
+
+    // Mount official React Bits FlexCarousel island if WebGL2 is supported
+    if (
+      window.StreamVaultFlexCarousel &&
+      typeof window.StreamVaultFlexCarousel.render === 'function'
+    ) {
+      const mounted = window.StreamVaultFlexCarousel.render(
+        seriesGrid,
+        filtered,
+        STUDIOS,
+        () => renderOriginalSeriesGrid(filtered)
+      );
+      if (mounted) return;
+    }
+
+    // Automatic fallback to the original DOM grid when WebGL2 is unavailable
+    renderOriginalSeriesGrid(filtered);
   }
 
   function renderAwardPills(awards) {
@@ -1086,7 +1118,11 @@
       html += `
         <div class="sentiment-card">
           <div class="sentiment-title">${s.title}</div>
-          <div class="sentiment-studio" style="color:${studio.color};">${studio.emoji} ${studio.name}</div>
+          <div class="sentiment-studio" style="color:${studio.color};">
+            ${studio.logoUrl
+              ? `<img src="${studio.logoUrl}" alt="${studio.name}" class="sentiment-studio-logo" title="${studio.name}" />`
+              : `${studio.emoji} ${studio.name}`}
+          </div>
           
           <div class="sentiment-bar-container">
             <div class="sentiment-bar-label">
@@ -1155,7 +1191,11 @@
               <span class="table-title">${s.title}</span>
             </div>
           </td>
-          <td><span style="color:${studio.color};font-size:0.78rem;font-weight:600;">${studio.name}</span></td>
+          <td>
+            ${studio.logoUrl
+              ? `<span class="awards-studio-cell" title="${studio.name}"><img src="${studio.logoUrl}" alt="${studio.name}" class="awards-studio-logo" /></span>`
+              : `<span style="color:${studio.color};font-size:0.78rem;font-weight:600;">${studio.name}</span>`}
+          </td>
           <td><span class="table-rating">★ ${s.rating}</span></td>
           <td><span class="table-awards-count">${s.awards.length}</span></td>
           <td>${s.awards.map(a => `<span class="award-pill ${a.type}" style="font-size:0.62rem;padding:2px 8px;">${a.label}</span>`).join(' ')}</td>
@@ -1270,9 +1310,9 @@
   // ── FEATURE 5 — Studio Analytics Charts ──
   function renderAnalyticsCharts() {
     const chartDefaults = {
-      color: '#b0b0c8',
+      color: '#9d9da6',
       borderColor: 'rgba(255,255,255,0.08)',
-      backgroundColor: 'rgba(127,119,221,0.15)',
+      backgroundColor: 'rgba(255,152,162,0.16)',
     };
     
     if (typeof Chart === 'undefined') {
@@ -1360,8 +1400,9 @@
           datasets: [{
             label: 'Series',
             data: binCounts,
-            backgroundColor: '#7f77dd',
-            borderRadius: 6
+            backgroundColor: '#ff98a2',
+            hoverBackgroundColor: '#ffc2c9',
+            borderRadius: 2
           }]
         },
         options: {
@@ -1394,7 +1435,7 @@
     });
 
     const topGenres = Object.entries(genreCounts).sort((a,b) => b[1]-a[1]).slice(0,8);
-    const genreColors = ['#7f77dd','#2ecc71','#e74c3c','#f5a623','#3498db','#9b59b6','#1abc9c','#e67e22'];
+    const genreColors = ['#ff98a2','#efefef','#8a8a96','#ff6479','#52525e','#d4d4dc','#b86874','#383842'];
 
     const genreCtx = document.getElementById('genreChart')?.getContext('2d');
     if (genreCtx) {
@@ -1859,7 +1900,9 @@ Recommend relevant titles matching user queries. Keep answers conversational, fu
         </div>
         <div class="modal-right">
           <div class="modal-header-info">
-            <span class="modal-studio-tag" style="background: ${studio.color};">${studio.name}</span>
+            <span class="modal-studio-tag modal-studio-tag-logo" style="border-color: ${studio.color};">
+              ${studio.logoUrl ? `<img src="${studio.logoUrl}" alt="${studio.name}" class="modal-studio-logo" />` : studio.name}
+            </span>
             <span class="modal-rating-tag">⭐ ${series.rating} <span class="modal-votes-count">(${series.votes} votes)</span></span>
           </div>
           <h2 class="modal-series-title">${series.title}</h2>
@@ -2090,8 +2133,9 @@ Recommend relevant titles matching user queries. Keep answers conversational, fu
   // Procedural generator for standard shows
   function getEpisodesForShow(series, seasonNum) {
     const showId = series.id;
-    if (CURATED_EPISODES[showId] && CURATED_EPISODES[showId][seasonNum]) {
-      return CURATED_EPISODES[showId][seasonNum];
+    const db = window.CURATED_EPISODES || CURATED_EPISODES;
+    if (db[showId] && db[showId][seasonNum]) {
+      return db[showId][seasonNum];
     }
 
     const genres = series.genre.split(',').map(g => g.trim().toLowerCase());

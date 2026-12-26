@@ -1,0 +1,82 @@
+[
+  {
+    "title": "The Shawshank Redemption",
+    "release_date": "1994-09-23",
+    "genre": ["Drama"],
+    "type": "Movie",
+    "runtime_minutes": 142,
+    "director": "Frank Darabont",
+    "writer": "Stephen King (novella), Frank Darabont (screenplay)",
+    "producer": "Niki Marvin",
+    "cast": [
+      {"actor": "Tim Robbins", "character": "Andy Dufresne"},
+      {"actor": "Morgan Freeman", "character": "Ellis Boyd 'Red' Redding"}
+    ],
+    "description": "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
+    "country": "USA"
+  },
+  {
+    "title": "Parasite",
+    "release_date": "2019-05-30",
+    "genre": ["Drama", "Thriller"],
+    "type": "Movie",
+    "runtime_minutes": 132,
+    "director": "Bong Joon-ho",
+    "writer": "Bong Joon-ho, Han Jin-won",
+    "producer": "Kwak Sin-ae, Moon Byoung-eun",
+    "cast": [
+      {"actor": "Song Kang-ho", "character": "Kim Ki-taek"},
+      {"actor": "Lee Sun-kyun", "character": "Park Dong-ik"}
+    ],
+    "description": "A poor family schemes to become employed by a wealthy family, leading to a series of unforeseen events.",
+    "country": "South Korea"
+  },
+  {
+    "title": "Game of Thrones",
+    "release_date": "2011-04-17",
+    "genre": ["Fantasy", "Drama", "Adventure"],
+    "type": "Series",
+    "episodes": 73,
+    "seasons": 8,
+    "creator": "David Benioff, D.B. Weiss",
+    "producer": "David Benioff, D.B. Weiss, Carolyn Strauss",
+    "cast": [
+      {"actor": "Emilia Clarke", "character": "Daenerys Targaryen"},
+      {"actor": "Kit Harington", "character": "Jon Snow"}
+    ],
+    "description": "Noble families vie for control of the Iron Throne while an ancient enemy returns.",
+    "country": "USA"
+  },
+  {
+    "title": "Spirited Away",
+    "release_date": "2001-07-20",
+    "genre": ["Animation", "Adventure", "Family"],
+    "type": "Movie",
+    "runtime_minutes": 125,
+    "director": "Hayao Miyazaki",
+    "writer": "Hayao Miyazaki",
+    "producer": "Toshio Suzuki",
+    "cast": [
+      {"actor": "Rumi Hiiragi", "character": "Chihiro Ogino"},
+      {"actor": "Miyu Irino", "character": "Haku"}
+    ],
+    "description": "A young girl enters a world of spirits and must find a way to free herself and her parents.",
+    "country": "Japan"
+  },
+  {
+    "title": "The Dark Knight",
+    "release_date": "2008-07-18",
+    "genre": ["Action", "Crime", "Drama"],
+    "type": "Movie",
+    "runtime_minutes": 152,
+    "director": "Christopher Nolan",
+    "writer": "Jonathan Nolan, Christopher Nolan",
+    "producer": "Emma Thomas, Charles Roven",
+    "cast": [
+      {"actor": "Christian Bale", "character": "Bruce Wayne / Batman"},
+      {"actor": "Heath Ledger", "character": "Joker"}
+    ],
+    "description": "Batman faces the chaotic Joker, testing his resolve and the city’s morality.",
+    "country": "USA"
+  }
+]

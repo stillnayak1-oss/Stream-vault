@@ -1,0 +1,73 @@
+/* ============================================
+   STREAMVAULT — FlexCarousel Island Styles
+   Scoped strictly to #seriesGrid.is-flex-carousel
+   so no other section on the page is affected.
+   ============================================ */
+
+#seriesGrid.is-flex-carousel {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: clamp(420px, 70vh, 640px) !important;
+  min-height: 420px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 3px;
+  background: radial-gradient(ellipse 70% 65% at 50% 50%, rgba(255, 152, 162, 0.055) 0%, #050507 68%, #000000 100%);
+  overflow: hidden;
+}
+
+#seriesGrid.is-flex-carousel > .flex-carousel-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Harmonize caption typography with StreamVault Darkroom Lenis theme */
+#seriesGrid.is-flex-carousel .flex-carousel__title {
+  font-family: var(--lenis-sans, 'Space Grotesk', 'Inter', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #efefef;
+}
+
+#seriesGrid.is-flex-carousel .flex-carousel__subtitle {
+  font-family: var(--lenis-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff98a2;
+  opacity: 0.92;
+}
+
+#seriesGrid.is-flex-carousel .flex-carousel__count {
+  font-family: var(--lenis-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #9d9da6;
+  opacity: 0.78;
+}
+
+/* Subtle interactive hint inside carousel footer corner */
+.flex-carousel-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 4;
+  pointer-events: none;
+  font-family: var(--lenis-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(239, 239, 239, 0.45);
+}
+
+@media (max-width: 640px) {
+  .flex-carousel-hint {
+    display: none;
+  }
+}

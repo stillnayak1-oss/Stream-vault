@@ -8,43 +8,37 @@ const STUDIOS = {
     name: 'HBO',
     color: '#9b59b6',
     emoji: '👑',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/HBO_logo.svg/512px-HBO_logo.svg.png',
+    logoUrl: 'assets/logos/hbo.svg',
   },
   paramount: {
     name: 'Paramount+',
     color: '#3498db',
     emoji: '⛰️',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Paramount%2B_logo.svg/512px-Paramount%2B_logo.svg.png',
+    logoUrl: 'assets/logos/paramount.svg',
   },
   netflix: {
     name: 'Netflix',
     color: '#e50914',
     emoji: '🔴',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/512px-Netflix_2015_logo.svg.png',
+    logoUrl: 'assets/logos/netflix.svg',
   },
   disney: {
     name: 'Disney+',
     color: '#1a73e8',
     emoji: '🏰',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Disney%2B_logo.svg/512px-Disney%2B_logo.svg.png',
+    logoUrl: 'assets/logos/disney.svg',
   },
   apple: {
     name: 'Apple TV+',
     color: '#a3aaae',
     emoji: '🍎',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Apple_TV%2B_logo.svg/512px-Apple_TV%2B_logo.svg.png',
+    logoUrl: 'assets/logos/apple.svg',
   },
   amazon: {
     name: 'Prime Video',
     color: '#00a8e1',
     emoji: '📦',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_Prime_Video_logo.svg/512px-Amazon_Prime_Video_logo.svg.png',
+    logoUrl: 'assets/logos/amazon.svg',
   },
   hulu: {
     name: 'Hulu',
@@ -64,15 +58,13 @@ const STUDIOS = {
     name: 'FX',
     color: '#f97316',
     emoji: '🎬',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/FX_logo_2019.svg/512px-FX_logo_2019.svg.png',
+    logoUrl: 'assets/logos/fx.svg',
   },
   showtime: {
     name: 'Showtime',
     color: '#e74c3c',
     emoji: '🎭',
-    logoUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Showtime_logo.svg/512px-Showtime_logo.svg.png',
+    logoUrl: 'assets/logos/showtime.svg',
   },
 };
 

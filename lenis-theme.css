@@ -1,0 +1,826 @@
+/* ============================================
+   STREAMVAULT — Darkroom Engineering / Lenis UI
+   Void black (#000000) · Chrome (#efefef) ·
+   Lenis Pink (#ff98a2) · Hairline Grid System
+   STRICTLY SCOPED BELOW #flowGalleryHero so the
+   Gallery section stays 100% untouched.
+   ============================================ */
+
+/* ── Lenis Palette Variables (below-hero scope) ── */
+:root {
+  --lenis-void: #000000;
+  --lenis-surface: #070709;
+  --lenis-panel: rgba(10, 10, 12, 0.88);
+  --lenis-ink: #efefef;
+  --lenis-silver: #9d9da6;
+  --lenis-muted: #585863;
+  --lenis-pink: #ff98a2;
+  --lenis-pink-hot: #ff7c89;
+  --lenis-pink-soft: rgba(255, 152, 162, 0.12);
+  --lenis-pink-border: rgba(255, 152, 162, 0.42);
+  --lenis-line: rgba(255, 255, 255, 0.11);
+  --lenis-line-strong: rgba(255, 255, 255, 0.24);
+  --lenis-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --lenis-sans: 'Space Grotesk', 'Inter', sans-serif;
+  --lenis-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Stop invisible blurred background blobs & grain from repainting behind solid #000 sections */
+body.past-hero .bg-mesh,
+body.past-hero .bg-grain {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Darkroom void canvas under page */
+body {
+  background-color: var(--lenis-void);
+}
+
+/* Scrolled top navbar adopts Darkroom glass + hairline + pink active state */
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+  border-bottom: 1px solid var(--lenis-line) !important;
+  box-shadow: none !important;
+}
+
+.navbar.scrolled .nav-links {
+  border-radius: 2px !important;
+  border-color: var(--lenis-line) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.navbar.scrolled .nav-links .sv-pill-thumb {
+  border-radius: 1px !important;
+  background: var(--lenis-pink) !important;
+  box-shadow: 0 0 22px rgba(255, 152, 162, 0.35) !important;
+}
+
+.navbar.scrolled .nav-links.has-pill-thumb a.active {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+/* Top Lenis Progress Hairline switches from gold (hero) to Lenis pink (below hero) */
+body.past-hero .sv-scroll-progress-bar {
+  background: linear-gradient(90deg, #ff7c89 0%, #ff98a2 60%, #efefef 100%) !important;
+  box-shadow: 0 0 12px rgba(255, 152, 162, 0.65) !important;
+}
+
+/* Custom TargetCursor seamlessly shifts accent to Lenis pink below hero */
+body.past-hero .sv-cursor-root.is-snapped .sv-corner {
+  border-color: var(--lenis-pink) !important;
+  filter: drop-shadow(0 0 8px rgba(255, 152, 162, 0.55)) !important;
+}
+
+body.past-hero .sv-cursor-root.is-snapped .sv-cursor-dot {
+  background: var(--lenis-pink) !important;
+  box-shadow: 0 0 10px rgba(255, 152, 162, 0.8) !important;
+}
+
+body.past-hero .sv-cursor-label {
+  border-color: var(--lenis-pink-border) !important;
+  color: var(--lenis-pink) !important;
+  border-radius: 2px !important;
+}
+
+body.past-hero .sv-cursor-ripple {
+  border-color: var(--lenis-pink) !important;
+}
+
+/* ============================================
+   LENIS KINETIC VELOCITY MARQUEE BAND
+   (Immediately below the untouched Flow Gallery)
+   ============================================ */
+.lenis-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--lenis-void);
+  border-top: 1px solid var(--lenis-line);
+  border-bottom: 1px solid var(--lenis-line);
+  padding: 1.05rem 0;
+  z-index: 6;
+  user-select: none;
+}
+
+.lenis-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  gap: 2.6rem;
+}
+
+.lenis-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.6rem;
+  font-family: var(--lenis-display);
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lenis-ink);
+  white-space: nowrap;
+}
+
+.lenis-marquee-sep {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--lenis-pink);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(255, 152, 162, 0.6);
+  flex-shrink: 0;
+}
+
+.lenis-marquee-accent {
+  color: var(--lenis-pink);
+}
+
+/* ============================================
+   BELOW-HERO ARCHITECTURAL DARKROOM SECTIONS
+   ============================================ */
+#global-search,
+#studios,
+#series,
+#franchises,
+#regions,
+#sentiment,
+#awards,
+#analytics,
+.footer {
+  background-color: var(--lenis-void);
+  font-family: var(--lenis-sans);
+  position: relative;
+  z-index: 5;
+}
+
+/* Subtle architectural container vertical guide rails */
+#studios .container,
+#series .container,
+#franchises .container,
+#regions .container,
+#sentiment .container,
+#awards .container,
+#analytics .container {
+  position: relative;
+  border-left: 1px solid rgba(255, 255, 255, 0.055);
+  border-right: 1px solid rgba(255, 255, 255, 0.055);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Override gold rays with subtle Lenis pink darkroom wash */
+#global-search::before {
+  background:
+    conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(255, 152, 162, 0.06) 14deg, transparent 30deg, rgba(239, 239, 239, 0.04) 46deg, transparent 62deg, rgba(255, 152, 162, 0.045) 74deg, transparent 90deg) !important;
+}
+
+.section {
+  border-top: 1px solid var(--lenis-line) !important;
+  padding: 5.5rem 0 !important;
+}
+
+.section-header {
+  position: relative;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.75rem !important;
+  border-bottom: 1px solid var(--lenis-line);
+}
+
+.section-kicker {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.2em !important;
+  color: var(--lenis-pink) !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.section-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: var(--lenis-pink);
+}
+
+.section-title {
+  font-family: var(--lenis-display) !important;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 0.98 !important;
+  color: var(--lenis-ink) !important;
+  text-transform: uppercase;
+}
+
+.section-title .highlight {
+  font-family: var(--lenis-display) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  font-size: 1em !important;
+  color: var(--lenis-pink) !important;
+  -webkit-text-fill-color: var(--lenis-pink) !important;
+  letter-spacing: -0.04em !important;
+}
+
+.section-subtitle {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.03em;
+  color: var(--lenis-silver) !important;
+  text-transform: uppercase;
+  margin-top: 0.7rem !important;
+}
+
+/* ── Global Search (Darkroom Brutalist Bar) ── */
+.global-search-bar {
+  background: #060608 !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 0.58rem 0.65rem 0.58rem 1.25rem !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.global-search-bar:focus-within {
+  border-color: var(--lenis-pink) !important;
+  box-shadow: 0 0 0 1px var(--lenis-pink), 0 0 36px rgba(255, 152, 162, 0.14) !important;
+}
+
+#globalSearchInput {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.86rem !important;
+  letter-spacing: 0.02em;
+  color: var(--lenis-ink) !important;
+}
+
+.filter-toggle-btn {
+  border-radius: 2px !important;
+  background: var(--lenis-pink) !important;
+  border: 1px solid var(--lenis-pink) !important;
+  color: #000 !important;
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.filter-toggle-btn:hover {
+  background: var(--lenis-ink) !important;
+  border-color: var(--lenis-ink) !important;
+}
+
+.global-search-filters,
+.search-suggestions,
+.custom-dropdown-menu {
+  background: rgba(6, 6, 8, 0.98) !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+  border-radius: 2px !important;
+}
+
+.custom-dropdown-selected {
+  border-radius: 2px !important;
+  border: 1px solid var(--lenis-line) !important;
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.76rem !important;
+}
+
+.custom-dropdown-menu li.active,
+.custom-dropdown-menu li:hover {
+  background: var(--lenis-pink-soft) !important;
+  color: var(--lenis-pink) !important;
+}
+
+/* ── Filter Bar & Sliding Lenis Pink Pill ── */
+.filter-bar {
+  background: #060608 !important;
+  border: 1px solid var(--lenis-line) !important;
+  border-radius: 2px !important;
+}
+
+.filter-group-label {
+  font-family: var(--lenis-mono) !important;
+  color: var(--lenis-pink) !important;
+}
+
+.filter-btn {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--lenis-silver) !important;
+}
+
+.filter-btn:hover {
+  color: var(--lenis-ink) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.filter-group .sv-pill-thumb {
+  border-radius: 2px !important;
+  background: var(--lenis-pink) !important;
+  box-shadow: 0 0 18px rgba(255, 152, 162, 0.28) !important;
+}
+
+.filter-group.has-pill-thumb .filter-btn.active {
+  color: #000 !important;
+  font-weight: 600 !important;
+}
+
+.sort-select,
+.export-btn,
+.surprise-btn {
+  border-radius: 2px !important;
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #08080a !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+  color: var(--lenis-ink) !important;
+}
+
+.sort-select:hover,
+.export-btn:hover,
+.surprise-btn:hover {
+  border-color: var(--lenis-pink) !important;
+  background: var(--lenis-pink) !important;
+  color: #000 !important;
+}
+
+/* ── Razor-Sharp Darkroom Cards (below hero) ── */
+.studio-stat-card,
+.series-card,
+.franchise-card,
+.region-card,
+.sentiment-card,
+.analytics-card,
+.awards-table-wrapper {
+  --card-radius: 3px !important;
+  background: #060608 !important;
+  border: 1px solid var(--lenis-line) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background 0.25s ease !important;
+}
+
+.studio-stat-card:hover,
+.series-card:hover,
+.franchise-card:hover,
+.region-card:hover,
+.sentiment-card:hover,
+.analytics-card:hover {
+  border-color: var(--lenis-pink-border) !important;
+  background: #0b0b0e !important;
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 152, 162, 0.2) !important;
+}
+
+.studio-stat-card[aria-pressed="true"] {
+  border-color: var(--lenis-pink) !important;
+  background: rgba(255, 152, 162, 0.06) !important;
+  box-shadow: 0 0 0 1px var(--lenis-pink) !important;
+}
+
+/* Update studio top strip corners to sharp architectural edge */
+.studio-stat-card > div[style*="height:3px"] {
+  border-radius: 0 !important;
+}
+
+/* Real Brand Studio Logos — Full Official Wordmarks */
+.studio-logo-wrap {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding: 0 0.5rem;
+}
+
+.studio-logo-img {
+  max-height: 36px;
+  max-width: 132px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  opacity: 0.94;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.studio-logo-disney {
+  max-height: 44px;
+  max-width: 122px;
+}
+
+.studio-logo-amazon {
+  max-height: 34px;
+  max-width: 134px;
+}
+
+.studio-logo-netflix {
+  max-height: 28px;
+  max-width: 120px;
+}
+
+.studio-logo-fx {
+  max-height: 28px;
+  max-width: 84px;
+}
+
+.studio-logo-hbo {
+  max-height: 29px;
+  max-width: 102px;
+}
+
+.studio-logo-apple {
+  max-height: 28px;
+  max-width: 112px;
+}
+
+.studio-logo-paramount {
+  max-height: 44px;
+  max-width: 112px;
+}
+
+.studio-logo-showtime {
+  max-height: 32px;
+  max-width: 126px;
+}
+
+.studio-stat-card:hover .studio-logo-img,
+.studio-stat-card[aria-pressed="true"] .studio-logo-img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Real Studio Logos — Filter Bar Buttons */
+.filter-btn-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.78rem !important;
+  min-height: 32px;
+}
+
+.filter-studio-logo {
+  height: 15px;
+  width: auto;
+  max-width: 68px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.86;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.filter-logo-paramount { height: 20px; }
+.filter-logo-disney { height: 20px; }
+.filter-logo-amazon { height: 15px; max-width: 72px; }
+.filter-logo-netflix { height: 13px; }
+.filter-logo-hbo { height: 14px; }
+.filter-logo-apple { height: 14px; }
+.filter-logo-fx { height: 14px; }
+.filter-logo-showtime { height: 15px; }
+
+.filter-btn-logo:hover .filter-studio-logo {
+  opacity: 1;
+}
+
+.filter-btn-logo.active .filter-studio-logo {
+  opacity: 1;
+  filter: brightness(0) saturate(100%);
+}
+
+/* Real Studio Logos — Fallback Series Card Badge */
+.card-studio-badge-logo {
+  background: rgba(6, 6, 8, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 9px !important;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px !important;
+}
+
+.badge-studio-logo {
+  height: 14px;
+  width: auto;
+  max-width: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Real Studio Logos — Public Sentiment Cards */
+.sentiment-studio {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 0.9rem;
+}
+
+.sentiment-studio-logo {
+  height: 18px;
+  width: auto;
+  max-width: 84px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Real Studio Logos — Awards Leaderboard Table */
+.awards-studio-cell {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+}
+
+.awards-studio-logo {
+  height: 17px;
+  width: auto;
+  max-width: 76px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.92;
+}
+
+/* Real Studio Logos — Series Detail Modal Tag */
+.modal-studio-tag-logo {
+  background: rgba(12, 12, 16, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 6px 12px !important;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px !important;
+}
+
+.modal-studio-logo {
+  height: 18px;
+  width: auto;
+  max-width: 88px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Eliminate expensive multi-layer backdrop blurs on repeated scrolling cards */
+.studio-stat-card,
+.series-card,
+.franchise-card,
+.region-card,
+.sentiment-card,
+.analytics-card,
+.awards-table-wrapper,
+.filter-bar,
+.card-studio-badge,
+.card-rating-badge,
+.card-region-badge {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Lightweight compositor layer hints for scrolling */
+.lenis-velocity-skew {
+  transform: none !important;
+  will-change: auto !important;
+}
+
+/* SpotlightCard glow adopts Lenis pink below hero */
+.sv-spotlight::before {
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 152, 162, 0.12),
+    rgba(239, 239, 239, 0.04) 42%,
+    transparent 72%
+  ) !important;
+}
+
+.sv-spotlight::after {
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 152, 162, 0.78),
+    rgba(239, 239, 239, 0.2) 38%,
+    transparent 72%
+  ) !important;
+}
+
+.series-card-poster {
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--lenis-line) !important;
+}
+
+.series-card-title,
+.franchise-name,
+.region-name,
+.analytics-card-title {
+  font-family: var(--lenis-sans) !important;
+  letter-spacing: -0.025em !important;
+  color: var(--lenis-ink) !important;
+}
+
+.analytics-card-title {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em !important;
+  color: var(--lenis-pink) !important;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--lenis-line);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Awards Table ── */
+.awards-table thead th {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.14em !important;
+  color: var(--lenis-pink) !important;
+  background: #0a0a0d !important;
+  border-bottom: 1px solid var(--lenis-line) !important;
+}
+
+.awards-table tbody tr:hover td {
+  background: rgba(255, 152, 162, 0.06) !important;
+}
+
+.awards-table tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ── Velocity Lean Target Wrapper ── */
+.lenis-velocity-skew {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* ── Live Lenis Scroll Telemetry HUD (bottom-left, visible strictly below hero) ── */
+.lenis-hud {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.48rem 0.9rem;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid var(--lenis-line-strong);
+  border-radius: 2px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: var(--lenis-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lenis-silver);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lenis-hud.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.lenis-hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--lenis-ink);
+  font-weight: 600;
+}
+
+.lenis-hud-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--lenis-pink);
+  box-shadow: 0 0 8px rgba(255, 152, 162, 0.8);
+}
+
+.lenis-hud-stat b {
+  color: var(--lenis-pink);
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+/* Back-to-top button adopts sharp Lenis aesthetic when below hero */
+body.past-hero .sv-back-top {
+  border-radius: 2px !important;
+  border-color: var(--lenis-line-strong) !important;
+  background: rgba(0, 0, 0, 0.86) !important;
+}
+
+body.past-hero .sv-back-top:hover {
+  border-color: var(--lenis-pink) !important;
+  background: var(--lenis-pink) !important;
+  color: #000 !important;
+}
+
+/* ── AI FAB & Panel Darkroom Styling ── */
+body.past-hero .ai-fab {
+  border-radius: 2px !important;
+  background: var(--lenis-pink) !important;
+  color: #000 !important;
+  border: 1px solid var(--lenis-pink) !important;
+  box-shadow: 0 10px 30px rgba(255, 152, 162, 0.22) !important;
+}
+
+body.past-hero .ai-fab:hover {
+  background: var(--lenis-ink) !important;
+  border-color: var(--lenis-ink) !important;
+}
+
+.ai-chat-panel {
+  border-radius: 3px !important;
+  background: rgba(5, 5, 7, 0.98) !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+}
+
+#aiChatSend {
+  background: var(--lenis-pink) !important;
+  color: #000 !important;
+  border-radius: 2px !important;
+}
+
+/* ── Modal Darkroom Polish ── */
+.modal-card {
+  border-radius: 3px !important;
+  background: #060608 !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+}
+
+.modal-close-btn {
+  border-radius: 2px !important;
+}
+
+.modal-close-btn:hover {
+  background: var(--lenis-pink) !important;
+  color: #000 !important;
+}
+
+/* ── Shortcuts Panel ── */
+.shortcuts-panel {
+  border-radius: 3px !important;
+  background: #060608 !important;
+  border: 1px solid var(--lenis-line-strong) !important;
+}
+
+/* ── Footer Darkroom Band ── */
+.footer {
+  border-top: 1px solid var(--lenis-line-strong) !important;
+  background: #000000 !important;
+  padding: 3.25rem 0 !important;
+}
+
+.footer-text {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lenis-silver) !important;
+}
+
+.footer-links a {
+  font-family: var(--lenis-mono) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer-links a:hover {
+  color: var(--lenis-pink) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .lenis-hud {
+    display: none;
+  }
+  #studios .container,
+  #series .container,
+  #franchises .container,
+  #regions .container,
+  #sentiment .container,
+  #awards .container,
+  #analytics .container {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lenis-hud {
+    display: none !important;
+  }
+  .lenis-velocity-skew {
+    transform: none !important;
+  }
+}

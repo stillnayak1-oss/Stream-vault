@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="StreamVault — The ultimate entertainment intelligence dashboard. Explore IMDB-rated TV series from HBO, Paramount+, Netflix, Disney+, Apple TV+ and more. Compare ratings, awards, and public sentiment across studios and regions.">
   <meta name="keywords" content="IMDB ratings, TV series, HBO, Paramount, Netflix, Disney Plus, Apple TV, streaming, awards, Emmy, Golden Globe, entertainment dashboard">
-  <title>StreamVault — Entertainment Intelligence Dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+  <title>StreamVault — Cinema Archive &amp; Entertainment Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2309090b%22/><circle cx=%2250%22 cy=%2250%22 r=%2224%22 fill=%22none%22 stroke=%22%23e6c575%22 stroke-width=%226%22/><circle cx=%2250%22 cy=%2250%22 r=%226%22 fill=%22%23fafafa%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="flow-gallery.css">
+  <link rel="stylesheet" href="motion-ui.css">
+  <link rel="stylesheet" href="lenis-theme.css">
+  <link rel="stylesheet" href="islands/flex-carousel/dist/flex-carousel-island.css">
 </head>
 <body class="preload">
 
@@ -23,13 +31,20 @@
     <!-- ═══ Navigation ═══ -->
     <nav class="navbar" id="navbar">
       <div class="container nav-inner">
-        <a href="#" class="nav-logo">
-          <div class="nav-logo-icon">🎬</div>
+        <a href="#home" class="nav-logo">
+          <div class="nav-logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+            </svg>
+          </div>
           <span class="nav-logo-text">StreamVault</span>
         </a>
 
         <ul class="nav-links">
-          <li><a href="#series" class="active">TV Series</a></li>
+          <li><a href="#home" class="active">Gallery</a></li>
+          <li><a href="#series">Series</a></li>
           <li><a href="#franchises">Franchises</a></li>
           <li><a href="#regions">Regions</a></li>
           <li><a href="#sentiment">Sentiment</a></li>
@@ -61,44 +76,113 @@
       </div>
     </nav>
 
-    <!-- ═══ Hero Section ═══ -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            Live Data · IMDB Ratings · Awards · Public Feedback
-          </div>
-          <h1 class="hero-title">
-            The Ultimate<br>
-            <span class="gradient-text">Entertainment Intelligence</span><br>
-            Dashboard
-          </h1>
-          <p class="hero-subtitle">
-            Explore and compare TV series &amp; movie franchises from HBO, Paramount+, Netflix, Disney+, Apple TV+, and more — categorized by IMDB ratings, award recognition, public sentiment, and regional popularity.
-          </p>
+    <!-- ═══ Flow Gallery Homepage Hero ═══ -->
+    <section class="fg-hero" id="flowGalleryHero" aria-label="Interactive cinema flow gallery">
+      <div id="home" style="position:absolute;top:0;left:0;"></div>
 
-          <div class="hero-stats">
-            <div class="hero-stat-card">
-              <div class="hero-stat-number violet" data-count-to="34" data-count-suffix="+">0</div>
-              <div class="hero-stat-desc">Series Tracked</div>
-            </div>
-            <div class="hero-stat-card">
-              <div class="hero-stat-number blue" data-count-to="180" data-count-suffix="+">0</div>
-              <div class="hero-stat-desc">Awards Won</div>
-            </div>
-            <div class="hero-stat-card">
-              <div class="hero-stat-number emerald" data-count-to="8" data-count-suffix="">0</div>
-              <div class="hero-stat-desc">Film Franchises</div>
-            </div>
-            <div class="hero-stat-card">
-              <div class="hero-stat-number amber" data-count-to="6" data-count-suffix="">0</div>
-              <div class="hero-stat-desc">Global Regions</div>
-            </div>
+      <!-- Drifting Curved Poster Wall -->
+      <div class="fg-wall" id="flowGalleryWall" role="region" aria-label="Drifting poster wall"></div>
+
+      <!-- Fluid Smudge Overlay Canvas -->
+      <canvas class="fg-canvas" id="flowGalleryCanvas" aria-hidden="true"></canvas>
+
+      <!-- Edge Fades & Center Clearance Vignette -->
+      <div class="fg-fade-edges" aria-hidden="true"></div>
+      <div class="fg-center-vignette" aria-hidden="true"></div>
+
+      <!-- Centered Editorial Stage -->
+      <div class="fg-center-stage">
+        <div class="fg-eyebrow">
+          <span class="fg-eyebrow-dot"></span>
+          Curated Cinema Archive · 2026
+        </div>
+
+        <h1 class="fg-headline">
+          Cinema,<br>
+          <em>in motion.</em>
+        </h1>
+
+        <p class="fg-subtitle">
+          Every defining series and film franchise — rated, awarded, and mapped across global studios. Glide to smudge the wall; pause on any poster to lift it into focus.
+        </p>
+
+        <div class="fg-cta-row">
+          <a href="#series" class="fg-btn-primary">
+            Explore Archive
+            <span aria-hidden="true">→</span>
+          </a>
+          <button class="fg-btn-ghost" id="heroSurpriseBtn" type="button">
+            <span aria-hidden="true">✦</span>
+            Surprise Me
+          </button>
+        </div>
+
+        <button class="fg-search-trigger" id="heroSearchTrigger" type="button" aria-label="Jump to search">
+          <span class="fg-search-trigger-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            Search series, franchises, studios…
+          </span>
+          <span class="fg-search-kbd">/</span>
+        </button>
+
+        <div class="fg-metrics">
+          <div class="fg-metric">
+            <span class="fg-metric-num" data-count-to="34" data-count-suffix="+">34+</span>
+            <span class="fg-metric-label">Series</span>
+          </div>
+          <div class="fg-metric">
+            <span class="fg-metric-num" data-count-to="180" data-count-suffix="+">180+</span>
+            <span class="fg-metric-label">Awards</span>
+          </div>
+          <div class="fg-metric">
+            <span class="fg-metric-num" data-count-to="8" data-count-suffix="">8</span>
+            <span class="fg-metric-label">Franchises</span>
+          </div>
+          <div class="fg-metric">
+            <span class="fg-metric-num" data-count-to="6" data-count-suffix="">6</span>
+            <span class="fg-metric-label">Regions</span>
           </div>
         </div>
       </div>
+
+      <!-- Quiet Interaction Hint -->
+      <div class="fg-hint" aria-hidden="true">
+        Glide to smudge · Pause to inspect
+      </div>
+
+      <!-- Scroll Cue -->
+      <a href="#global-search" class="fg-scroll-cue" aria-label="Scroll to dashboard">
+        <span>Scroll</span>
+        <span class="fg-scroll-line"></span>
+      </a>
+
+      <!-- Minimal Flow Gallery Controls Pill -->
+      <div class="fg-controls" role="group" aria-label="Gallery controls">
+        <button class="fg-ctrl-btn is-active" id="fgToggleDrift" type="button" aria-pressed="true" title="Toggle drift motion">
+          <span class="fg-ctrl-dot"></span><span>Live</span>
+        </button>
+        <button class="fg-ctrl-btn" id="fgToggleMono" type="button" aria-pressed="false" title="Toggle monochrome mode">
+          Color
+        </button>
+        <button class="fg-ctrl-btn is-active" id="fgToggleSmudge" type="button" aria-pressed="true" title="Cycle smudge intensity">
+          Smudge
+        </button>
+        <button class="fg-ctrl-btn is-active" id="fgToggleCursor" type="button" aria-pressed="true" title="Toggle custom viewfinder cursor">
+          Reticle
+        </button>
+      </div>
     </section>
+
+    <!-- ═══ Lenis Kinetic Velocity Marquee ═══ -->
+    <div class="lenis-marquee" aria-hidden="true">
+      <div class="lenis-marquee-track" id="lenisMarqueeTrack">
+        <span class="lenis-marquee-item"><span class="lenis-marquee-accent">Lenis</span> Smooth Scroll <span class="lenis-marquee-sep"></span> 34+ Series <span class="lenis-marquee-sep"></span> 8 Franchises <span class="lenis-marquee-sep"></span> 180+ Awards <span class="lenis-marquee-sep"></span> HBO · Netflix · Apple TV+ · FX <span class="lenis-marquee-sep"></span> 6 Global Regions <span class="lenis-marquee-sep"></span></span>
+        <span class="lenis-marquee-item"><span class="lenis-marquee-accent">Lenis</span> Smooth Scroll <span class="lenis-marquee-sep"></span> 34+ Series <span class="lenis-marquee-sep"></span> 8 Franchises <span class="lenis-marquee-sep"></span> 180+ Awards <span class="lenis-marquee-sep"></span> HBO · Netflix · Apple TV+ · FX <span class="lenis-marquee-sep"></span> 6 Global Regions <span class="lenis-marquee-sep"></span></span>
+      </div>
+    </div>
 
     <!-- ═══ Global Search ═══ -->
     <section class="section" id="global-search" style="padding-top: 0; padding-bottom: 2rem; position: relative; z-index: 10;">
@@ -275,6 +359,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">01 · Platforms</span>
             <h2 class="section-title">Studio <span class="highlight">Overview</span></h2>
             <p class="section-subtitle">Average IMDB ratings across major streaming platforms</p>
           </div>
@@ -288,6 +373,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">02 · Catalogue</span>
             <h2 class="section-title">TV Series <span class="highlight">Rankings</span></h2>
             <p class="section-subtitle">Comprehensive catalogue with IMDB ratings, awards, and audience metrics</p>
           </div>
@@ -312,29 +398,29 @@
           <div class="filter-group">
             <span class="filter-group-label">Studio</span>
             <button class="filter-btn active" data-studio-filter="all">All Studios</button>
-            <button class="filter-btn" data-studio-filter="hbo">
-              <span class="studio-dot" style="background:#9b59b6;"></span>HBO
+            <button class="filter-btn filter-btn-logo" data-studio-filter="hbo" aria-label="HBO" title="HBO">
+              <img src="assets/logos/hbo.svg" alt="HBO" class="filter-studio-logo filter-logo-hbo" />
             </button>
-            <button class="filter-btn" data-studio-filter="paramount">
-              <span class="studio-dot" style="background:#3498db;"></span>Paramount+
+            <button class="filter-btn filter-btn-logo" data-studio-filter="paramount" aria-label="Paramount+" title="Paramount+">
+              <img src="assets/logos/paramount.svg" alt="Paramount+" class="filter-studio-logo filter-logo-paramount" />
             </button>
-            <button class="filter-btn" data-studio-filter="netflix">
-              <span class="studio-dot" style="background:#e50914;"></span>Netflix
+            <button class="filter-btn filter-btn-logo" data-studio-filter="netflix" aria-label="Netflix" title="Netflix">
+              <img src="assets/logos/netflix.svg" alt="Netflix" class="filter-studio-logo filter-logo-netflix" />
             </button>
-            <button class="filter-btn" data-studio-filter="disney">
-              <span class="studio-dot" style="background:#1a73e8;"></span>Disney+
+            <button class="filter-btn filter-btn-logo" data-studio-filter="disney" aria-label="Disney+" title="Disney+">
+              <img src="assets/logos/disney.svg" alt="Disney+" class="filter-studio-logo filter-logo-disney" />
             </button>
-            <button class="filter-btn" data-studio-filter="apple">
-              <span class="studio-dot" style="background:#a3aaae;"></span>Apple TV+
+            <button class="filter-btn filter-btn-logo" data-studio-filter="apple" aria-label="Apple TV+" title="Apple TV+">
+              <img src="assets/logos/apple.svg" alt="Apple TV+" class="filter-studio-logo filter-logo-apple" />
             </button>
-            <button class="filter-btn" data-studio-filter="amazon">
-              <span class="studio-dot" style="background:#00a8e1;"></span>Prime Video
+            <button class="filter-btn filter-btn-logo" data-studio-filter="amazon" aria-label="Prime Video" title="Prime Video">
+              <img src="assets/logos/amazon.svg" alt="Prime Video" class="filter-studio-logo filter-logo-amazon" />
             </button>
-            <button class="filter-btn" data-studio-filter="fx">
-              <span class="studio-dot" style="background:#f97316;"></span>FX
+            <button class="filter-btn filter-btn-logo" data-studio-filter="fx" aria-label="FX" title="FX">
+              <img src="assets/logos/fx.svg" alt="FX" class="filter-studio-logo filter-logo-fx" />
             </button>
-            <button class="filter-btn" data-studio-filter="showtime">
-              <span class="studio-dot" style="background:#e74c3c;"></span>Showtime
+            <button class="filter-btn filter-btn-logo" data-studio-filter="showtime" aria-label="Showtime" title="Showtime">
+              <img src="assets/logos/showtime.svg" alt="Showtime" class="filter-studio-logo filter-logo-showtime" />
             </button>
           </div>
 
@@ -363,6 +449,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">03 · Film Series</span>
             <h2 class="section-title">Movie <span class="highlight">Franchises</span></h2>
             <p class="section-subtitle">Iconic film series ranked by average IMDB rating, Oscar wins, and box office performance</p>
           </div>
@@ -376,6 +463,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">04 · Geography</span>
             <h2 class="section-title">Regional <span class="highlight">Insights</span></h2>
             <p class="section-subtitle">How viewing preferences differ across the globe — top-rated shows by region</p>
           </div>
@@ -389,6 +477,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">05 · Reception</span>
             <h2 class="section-title">Public <span class="highlight">Sentiment</span></h2>
             <p class="section-subtitle">Audience reception analysis — positive, mixed, and negative feedback breakdown</p>
           </div>
@@ -402,6 +491,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">06 · Honours</span>
             <h2 class="section-title">Awards <span class="highlight">Leaderboard</span></h2>
             <p class="section-subtitle">Emmy, Golden Globe, BAFTA, Peabody, and SAG award-winning series</p>
           </div>
@@ -430,6 +520,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">07 · Telemetry</span>
             <h2 class="section-title">Studio <span class="highlight">Analytics</span></h2>
             <p class="section-subtitle">Visual breakdown of studio performance, rating distribution, and genre landscape</p>
           </div>
@@ -545,7 +636,11 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="data.js"></script>
+  <script src="islands/flex-carousel/dist/flex-carousel-island.js"></script>
   <script src="app.js"></script>
+  <script src="flow-gallery.js"></script>
+  <script src="motion-ui.js"></script>
 </body>
 </html>
